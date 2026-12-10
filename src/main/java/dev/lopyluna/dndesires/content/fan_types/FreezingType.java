@@ -46,7 +46,7 @@ public class FreezingType implements FanProcessingType {
     public @Nullable List<ItemStack> process(ItemStack stack, Level level) {
         return DesiresRecipeTypes.FREEZING.find(new SingleRecipeInput(stack), level)
                 .map(RecipeHolder::value)
-                .map(recipeRecipeHolder -> RecipeApplier.applyRecipeOn(level, stack, recipeRecipeHolder, true))
+                .map(recipeRecipeHolder -> RecipeApplier.applyRecipeOn(level, stack, recipeRecipeHolder, false))
                 .orElse(null);
     }
 
